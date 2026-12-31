@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة تحكم الدكتورة | Dr Zeina Nassir Alabbasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f6b4e;
+      --primary-dark: #0a4c37;
+      --primary-soft: #e8f5f0;
+      --bg: #f4f9f7;
+      --card: #ffffff;
+      --text: #163027;
+      --muted: #5c756c;
+      --border: #d7ebe3;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --warn: #b7791f;
+      --warn-soft: #fff7e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 24px 16px; }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 34px rgba(15, 107, 78, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .hidden { display: none !important; }
+    h1, h2 { color: var(--primary-dark); }
+
+    .login-box { max-width: 420px; margin: 64px auto; text-align: center; }
+    .form-group { margin-bottom: 14px; text-align: right; }
+    label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #f5c6cb; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--border); }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-label { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      margin-top: 12px;
+    }
+    .controls-row > div { flex: 1; min-width: 190px; }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .slot-toggle {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .slot-toggle.blocked {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #f5c6cb;
+    }
+    .slot-toggle.booked {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #f3d59b;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .filters > * { flex: 1; min-width: 180px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.92rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
+    th { color: var(--primary-dark); background: var(--bg); }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+    .badge.pending { background: var(--warn-soft); color: var(--warn); }
+    .badge.done { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge.cancelled { background: var(--danger-soft); color: var(--danger); }
+
+    .error-msg { color: var(--danger); font-weight: 700; margin: 8px 0; font-size: 0.92rem; min-height: 20px; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- تسجيل الدخول -->
+    <div id="login-section" class="card login-box">
+      <h2 style="margin-bottom:6px;">بوابة الدكتورة</h2>
+      <p style="color:var(--muted); margin-bottom:20px;">Dr Zeina Nassir Alabbasi — دخول محمي</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">اسم المستخدم</label>
+          <input type="text" id="username" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" autocomplete="current-password" required />
+        </div>
+        <div id="login-error" class="error-msg"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%; padding:12px;">دخول</button>
+      </form>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="panel-section" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>لوحة تحكم Dr Zeina Nassir Alabbasi</h1>
+          <p style="color:var(--muted); font-size:0.92rem;">نسائية وتوليد وتجميل نسائي • الدوام 4:00 PM - 9:00 PM (عدا الجمعة)</p>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">إجمالي الحجوزات</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-pending">0</div>
+          <div class="stat-label">بانتظار</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-done">0</div>
+          <div class="stat-label">تم الحضور</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-blocked">0</div>
+          <div class="stat-label">أوقات مغلقة باليوم</div>
+        </div>
+      </div>
+
+      <!-- التحكم بالأوقات -->
+      <div class="card">
+        <h2>التحكم بالأوقات (إغلاق / فتح بالمزاج)</h2>
+        <div class="controls-row">
+          <div>
+            <label for="control-date">اختر التاريخ</label>
+            <input type="date" id="control-date" />
+          </div>
+          <div style="display:flex; gap:8px; flex:0 0 auto;">
+            <button type="button" id="close-day-btn" class="btn btn-danger">إغلاق اليوم بالكامل</button>
+            <button type="button" id="open-day-btn" class="btn btn-soft">فتح اليوم بالكامل</button>
+          </div>
+        </div>
+        <div id="admin-slots-grid" class="slots-grid"></div>
+      </div>
+
+      <!-- جدول الحجوزات -->
+      <div class="card">
+        <div class="topbar" style="margin-bottom:4px;">
+          <h2>جدول الحجوزات</h2>
+          <button type="button" id="refresh-btn" class="btn btn-soft">تحديث</button>
+        </div>
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="بحث بالاسم أو رقم الهاتف..." />
+          <select id="status-filter">
+            <option value="all">كل الحالات</option>
+            <option value="pending">بانتظار</option>
+            <option value="done">تم الحضور</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>النوع</th>
+                <th>ملاحظات</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const TIME_SLOTS = [
+      '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM',
+      '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM'
+    ];
+
+    let allBookings = [];
+    let currentBookedSlots = [];
+    let currentBlockedSlots = [];
+
+    function escapeHTML(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function normalizeWhatsApp(phone = '') {
+      const digits = String(phone).replace(/\D/g, '');
+      if (digits.startsWith('07') && digits.length === 11) return '964' + digits.slice(1);
+      return digits;
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function showPanel() {
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('panel-section').classList.remove('hidden');
+      loadBookings();
+      loadAdminSlots();
+    }
+
+    function showLogin() {
+      document.getElementById('panel-section').classList.add('hidden');
+      document.getElementById('login-section').classList.remove('hidden');
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = allBookings.length;
+      document.getElementById('stat-pending').textContent = allBookings.filter(b => b.status === 'pending').length;
+      document.getElementById('stat-done').textContent = allBookings.filter(b => b.status === 'done').length;
+      document.getElementById('stat-blocked').textContent = currentBlockedSlots.length;
+    }
+
+    async function toggleSlot(date, time) {
+      const r = await fetch('/api/admin/slots/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date, time })
+      });
+      if (r.status === 401) return showLogin();
+    }
+
+    async function loadAdminSlots() {
+      const date = document.getElementById('control-date').value;
+      const grid = document.getElementById('admin-slots-grid');
+      grid.innerHTML = '';
+      if (!date) return;
+
+      const res = await fetch(`/api/slots?date=${encodeURIComponent(date)}`);
+      if (!res.ok) return;
+      const { booked = [], blocked = [] } = await res.json();
+      currentBookedSlots = booked;
+      currentBlockedSlots = blocked;
+      updateStats();
+
+      TIME_SLOTS.forEach(time => {
+        const isBlocked = blocked.includes(time);
+        const isBooked = booked.includes(time);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-toggle' + (isBlocked ? ' blocked' : isBooked ? ' booked' : '');
+        btn.textContent = isBlocked ? `${time} • مغلق` : isBooked ? `${time} • محجوز` : `${time} • متاح`;
+
+        btn.addEventListener('click', async () => {
+          await toggleSlot(date, time);
+          loadAdminSlots();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderBookings() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('status-filter').value;
+      const tbody = document.getElementById('bookings-tbody');
+      tbody.innerHTML = '';
+
+      const statusLabel = { pending: 'بانتظار', done: 'تم الحضور', cancelled: 'ملغي' };
+
+      const filtered = allBookings.filter(row => {
+        const matchesStatus = statusFilter === 'all' || row.status === statusFilter;
+        const matchesQuery = !q ||
+          String(row.name).toLowerCase().includes(q) ||
+          String(row.phone).toLowerCase().includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد حجوزات مطابقة.</td></tr>';
+        return;
+      }
+
+      filtered.forEach(row => {
+        const waPhone = normalizeWhatsApp(row.phone);
+        const waText = encodeURIComponent(
+          `مرحباً ${row.name}، نؤكد موعدك في عيادة Dr Zeina Nassir Alabbasi بتاريخ ${row.date} الساعة ${row.time}.`
+        );
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>#${row.id}</td>
+          <td>${escapeHTML(row.name)}</td>
+          <td dir="ltr">${escapeHTML(row.phone)}</td>
+          <td>${escapeHTML(row.date)}</td>
+          <td>${escapeHTML(row.time)}</td>
+          <td>${escapeHTML(row.service)}</td>
+          <td>${escapeHTML(row.notes || '-')}</td>
+          <td><span class="badge ${escapeHTML(row.status)}">${statusLabel[row.status] || escapeHTML(row.status)}</span></td>
+          <td class="actions">
+            <button class="btn btn-soft" data-action="done" data-id="${row.id}">حضور</button>
+            <button class="btn btn-danger" data-action="cancelled" data-id="${row.id}">إلغاء</button>
+            <a class="btn btn-soft" href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener">واتساب</a>
+            <button class="btn btn-danger" data-action="delete" data-id="${row.id}">حذف</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+
+          if (action === 'delete') {
+            if (!confirm('هل أنتِ متأكدة من حذف هذا الحجز؟')) return;
+            const r = await fetch(`/api/admin/bookings/${id}`, { method: 'DELETE' });
+            if (r.status === 401) return showLogin();
+          } else {
+            const r = await fetch(`/api/admin/bookings/${id}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: action })
+            });
+            if (r.status === 401) return showLogin();
+          }
+          loadBookings();
+          loadAdminSlots();
+        });
+      });
+    }
+
+    async function loadBookings() {
+      const res = await fetch('/api/admin/bookings');
+      if (res.status === 401) return showLogin();
+      if (!res.ok) return;
+
+      allBookings = await res.json();
+      updateStats();
+      renderBookings();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const dateInput = document.getElementById('control-date');
+      dateInput.value = getTodayISO();
+
+      dateInput.addEventListener('change', loadAdminSlots);
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        loadBookings();
+        loadAdminSlots();
+      });
+      document.getElementById('search-input').addEventListener('input', renderBookings);
+      document.getElementById('status-filter').addEventListener('change', renderBookings);
+
+      document.getElementById('close-day-btn').addEventListener('click', async () => {
+        const date = dateInput.value;
+        if (!date) return;
+        for (const time of TIME_SLOTS) {
+          if (!currentBlockedSlots.includes(time)) {
+            await toggleSlot(date, time);
+          }
+        }
+        loadAdminSlots();
+      });
+
+      document.getElementById('open-day-btn').addEventListener('click', async () => {
+        const date = dateInput.value;
+        if (!date) return;
+        for (const time of [...currentBlockedSlots]) {
+          await toggleSlot(date, time);
+        }
+        loadAdminSlots();
+      });
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const errBox = document.getElementById('login-error');
+        const loginBtn = document.getElementById('login-btn');
+        errBox.textContent = '';
+        loginBtn.disabled = true;
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            errBox.textContent = data.error || 'فشل تسجيل الدخول';
+            return;
+          }
+          showPanel();
+        } catch {
+          errBox.textContent = 'تعذر الاتصال بالسيرفر';
+        } finally {
+          loginBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        showLogin();
+      });
+
+      const check = await fetch('/api/admin/bookings');
+      if (check.ok) {
+        allBookings = await check.json();
+        showPanel();
+      }
+    });
+  </script>
+</body>
+</html>
