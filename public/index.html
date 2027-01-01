@@ -1,452 +1,253 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr Zeina Nassir Alabbasi | حجز موعد</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #0f6b4e;
-      --primary-dark: #0a4c37;
-      --primary-soft: #e8f5f0;
-      --bg: #f6fbf9;
-      --card: #ffffff;
-      --text: #163027;
-      --muted: #5c756c;
-      --border: #d7ebe3;
-      --danger: #c0392b;
-      --danger-soft: #fdecea;
-    }
+<!-- ... existing code ... -->
+    .slot-pill[aria-checked="true"] .slot-sub { color: rgba(236, 248, 244, 0.92); }
+    .slot-sub { font-size: 0.65rem; color: var(--text-muted); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body {
-      background: linear-gradient(160deg, #f3faf7 0%, #ffffff 55%, #eaf6f1 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 16px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .container { width: 100%; max-width: 720px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 28px;
-      box-shadow: 0 20px 50px rgba(15, 107, 78, 0.08);
-    }
-
-    .view { display: none; animation: fadeIn 0.25s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-    .logo-wrap { text-align: center; margin-bottom: 14px; }
-    .logo-img {
-      max-width: 240px;
-      width: 100%;
-      height: auto;
-      display: inline-block;
-      border-radius: 0;
-      border: none;
-      mix-blend-mode: multiply;
-    }
-
-    .welcome-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    h1 { font-size: 1.75rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; direction: ltr; }
-    .specialty { color: var(--muted); font-weight: 600; font-size: 1.05rem; margin-bottom: 22px; }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .info-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .info-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .info-value { font-size: 0.98rem; color: var(--primary-dark); font-weight: 700; }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 22px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 107, 78, 0.22);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-
-    .btn-secondary {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      gap: 12px;
-    }
-    .header-row h2 { color: var(--primary-dark); font-size: 1.35rem; }
-
-    .form-group { margin-bottom: 16px; }
-    label { display: block; font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; color: var(--text); }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      background: #fff;
-      font-size: 0.98rem;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .slot-btn {
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .slot-btn.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .slot-btn.booked, .slot-btn.blocked {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #f5c6cb;
+    .slot-pill:disabled,
+    .slot-pill[aria-disabled="true"] {
+      opacity: 0.55;
       cursor: not-allowed;
-      opacity: 0.85;
+      background-color: rgba(148, 163, 184, 0.12);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      transform: none;
+      box-shadow: none;
     }
 
-    .alert {
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      display: none;
-    }
-    .alert.error { display: block; background: var(--danger-soft); color: var(--danger); border: 1px solid #f5c6cb; }
-    .alert.success { display: block; background: var(--primary-soft); color: var(--primary-dark); border: 1px solid var(--border); }
-
-    .ticket {
-      text-align: center;
-      padding: 20px;
-      background: var(--bg);
-      border: 1px dashed var(--primary);
-      border-radius: 18px;
-      margin-top: 10px;
-    }
-    .ticket h3 { color: var(--primary-dark); margin-bottom: 10px; }
-    .ticket p { margin: 6px 0; font-weight: 600; }
-    .ticket-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
-    .ticket-actions > * { flex: 1; min-width: 150px; text-align: center; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card">
-
-      <!-- الواجهة الرئيسية -->
-      <section id="home-view" class="view active" style="text-align:center;">
-        <div class="logo-wrap">
-          <img src="/logo.png" alt="Dr Zeina Nassir Alabbasi" class="logo-img" />
-        </div>
-        <div class="welcome-badge">أهلاً بك في عيادة الدكتورة زينة العباسي</div>
-        <h1>Dr Zeina Nassir Alabbasi</h1>
-        <p class="specialty">نسائية وتوليد وتجميل نسائي</p>
-
-        <div class="info-grid">
-          <div class="info-box">
-            <div class="info-label">اليوم والتاريخ الحالي</div>
-            <div class="info-value" id="today-display">---</div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">أوقات الدوام</div>
-            <div class="info-value">4:00 PM - 9:00 PM مساءً (عدا الجمعة)</div>
-          </div>
-        </div>
-
-        <button type="button" id="open-booking-btn" class="btn-primary">احجز موعدك الآن</button>
-      </section>
-
-      <!-- واجهة الحجز -->
-      <section id="booking-view" class="view">
-        <div class="header-row">
-          <h2>حجز موعد جديد</h2>
-          <button type="button" id="back-home-btn" class="btn-secondary">عودة للرئيسية</button>
-        </div>
-
-        <div id="booking-alert" class="alert"></div>
-
-        <form id="booking-form">
-          <div class="form-group">
-            <label for="patient-name">الاسم الثلاثي</label>
-            <input type="text" id="patient-name" placeholder="مثال: مريم علي حسن" required />
-          </div>
-
-          <div class="form-group">
-            <label for="patient-phone">رقم الهاتف (واتساب)</label>
-            <input type="tel" id="patient-phone" placeholder="07XXXXXXXXX" required />
-          </div>
-
-          <div class="form-group">
-            <label for="booking-service">نوع المراجعة</label>
-            <select id="booking-service" required>
-              <option value="كشفية نسائية">كشفية نسائية</option>
-              <option value="متابعة حمل وسونار">متابعة حمل وسونار</option>
-              <option value="تجميل نسائي">تجميل نسائي</option>
-              <option value="استشارة عامة">استشارة عامة</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="booking-date">التاريخ (الجمعة عطلة)</label>
-            <input type="date" id="booking-date" required />
-          </div>
-
-          <div class="form-group">
-            <label>اختر الوقت المتاح</label>
-            <div id="slots-grid" class="slots-grid"></div>
-          </div>
-
-          <div class="form-group">
-            <label for="booking-notes">ملاحظات إضافية (اختياري)</label>
-            <textarea id="booking-notes" rows="2" placeholder="أي ملاحظة تودين إضافتها..."></textarea>
-          </div>
-
-          <button type="submit" id="submit-booking-btn" class="btn-primary">تأكيد الحجز</button>
-        </form>
-      </section>
-
-      <!-- تذكرة التأكيد -->
-      <section id="ticket-view" class="view">
-        <div class="ticket">
-          <h3>تم تسجيل حجزك بنجاح</h3>
-          <p id="ticket-id"></p>
-          <p id="ticket-name"></p>
-          <p id="ticket-datetime"></p>
-          <p id="ticket-service"></p>
-          <div class="ticket-actions">
-            <a id="ticket-whatsapp" class="btn-primary" target="_blank" rel="noopener">إرسال عبر واتساب</a>
-            <button type="button" id="ticket-home-btn" class="btn-secondary">العودة للرئيسية</button>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </div>
-
-  <script>
-    const CLINIC_WHATSAPP = '07840307083'; // ضع رقم واتساب العيادة بدون +
-    const TIME_SLOTS = [
-      '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM', '6:00 PM',
-      '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM'
-    ];
-    let selectedTime = '';
-
-    function showView(id) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+    .slot-pill:disabled .slot-sub,
+    .slot-pill[aria-disabled="true"] .slot-sub {
+      color: #f87171;
+      font-weight: 800;
     }
 
-    function showAlert(msg, type = 'error') {
-      const box = document.getElementById('booking-alert');
-      box.textContent = msg;
-      box.className = 'alert ' + type;
-    }
+    /* Service card active state when selected */
+<!-- ... existing code ... -->
+          <!-- Bookings Log List -->
+          <div class="flex-1 overflow-y-auto space-y-3 pl-1" id="admin-bookings-list">
+            <!-- Populated dynamically via JS -->
+          </div>
 
-    function clearAlert() {
-      const box = document.getElementById('booking-alert');
-      box.textContent = '';
-      box.className = 'alert';
-    }
+          <!-- Approved / Booked Slots Management -->
+          <div class="rounded-2xl bg-[var(--bg-surface-alt)] border border-[var(--border-subtle)] p-3.5 space-y-2 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-extrabold text-[var(--text-primary)]">الأوقات المحجوزة حالياً (لإلغاء الحجز وإتاحتها)</p>
+            </div>
+            <div id="admin-booked-slots-list" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
 
-    function formatTodayArabic() {
-      return new Intl.DateTimeFormat('ar-IQ', {
-        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-      }).format(new Date());
-    }
-
-    function getTodayISO() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now - offset).toISOString().split('T')[0];
-    }
-
-    async function loadSlots(date) {
-      const grid = document.getElementById('slots-grid');
-      grid.innerHTML = '';
-      selectedTime = '';
-      clearAlert();
-
-      if (!date) return;
-
-      const day = new Date(date + 'T00:00:00').getDay();
-      if (day === 5) {
-        showAlert('يوم الجمعة عطلة رسمية، يرجى اختيار يوم آخر.', 'error');
-        return;
+          <!-- Logout Footer -->
+<!-- ... existing code ... -->
+      const BOOKINGS_KEY = 'zeina_clinic_bookings';
+      const BOOKED_SLOTS_KEY = 'zeina_clinic_booked_slots';
+      const PAUSED_KEY = 'zeina_clinic_bookings_paused';
+      const ADMIN_PIN = '1234';
+<!-- ... existing code ... -->
+      function saveBookings(list) {
+        try {
+          localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
+        } catch (e) {}
       }
 
-      try {
-        const res = await fetch(`/api/slots?date=${encodeURIComponent(date)}`);
-        if (!res.ok) throw new Error();
-        const { booked, blocked } = await res.json();
+      function loadBookedSlots() {
+        try {
+          const raw = localStorage.getItem(BOOKED_SLOTS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
 
-        TIME_SLOTS.forEach(time => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'slot-btn';
+      function saveBookedSlots(slots) {
+        try {
+          localStorage.setItem(BOOKED_SLOTS_KEY, JSON.stringify(slots));
+        } catch (e) {}
+      }
 
-          if (booked.includes(time)) {
-            btn.classList.add('booked');
-            btn.disabled = true;
-            btn.textContent = `${time} • محجوز`;
-          } else if (blocked.includes(time)) {
-            btn.classList.add('blocked');
-            btn.disabled = true;
-            btn.textContent = `${time} • مغلق`;
-          } else {
-            btn.textContent = time;
-            btn.addEventListener('click', () => {
-              grid.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
-              btn.classList.add('selected');
-              selectedTime = time;
-            });
-          }
-          grid.appendChild(btn);
+      function isBookingsPaused() {
+<!-- ... existing code ... -->
+      function syncPausedUI() {
+        const paused = isBookingsPaused();
+        const allBooked = typeof hasAvailableSlot === 'function' ? !hasAvailableSlot() : false;
+        if (pausedBanner) pausedBanner.classList.toggle('hidden', !paused);
+        if (submitBtn) submitBtn.disabled = paused || allBooked;
+        if (adminStatusText) {
+<!-- ... existing code ... -->
+      // 5. Time slots radiogroup (5:00 م - 9:00 م)
+      const slotButtons = Array.from(document.querySelectorAll('#time-slots [role="radio"]'));
+      const adminBookedSlotsList = document.getElementById('admin-booked-slots-list');
+      let selectedSlot = '5:00 م';
+
+      function hasAvailableSlot() {
+        const booked = loadBookedSlots();
+        return slotButtons.some(function (b) {
+          const slotVal = b.getAttribute('data-slot') || '';
+          return booked.indexOf(slotVal) === -1;
         });
-      } catch {
-        showAlert('تعذر تحميل الأوقات حالياً، حاولي مجدداً.', 'error');
       }
-    }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('today-display').textContent = formatTodayArabic();
-      const dateInput = document.getElementById('booking-date');
-      const todayISO = getTodayISO();
-      dateInput.min = todayISO;
-      dateInput.value = todayISO;
+      function chooseSlot(btn) {
+        if (!btn || btn.disabled) return;
+        slotButtons.forEach(function (b) {
+          const active = b === btn && !b.disabled;
+          b.setAttribute('aria-checked', String(active));
+          b.setAttribute('tabindex', active ? '0' : '-1');
+          if (active) selectedSlot = b.getAttribute('data-slot') || '5:00 م';
+        });
+      }
 
-      document.getElementById('open-booking-btn').addEventListener('click', () => {
-        showView('booking-view');
-        loadSlots(dateInput.value);
+      function syncBookedSlotsUI() {
+        const booked = loadBookedSlots();
+        let firstAvailable = null;
+        let currentStillAvailable = false;
+
+        slotButtons.forEach(function (b) {
+          const slotVal = b.getAttribute('data-slot') || '';
+          const subEl = b.querySelector('.slot-sub');
+          const isBooked = booked.indexOf(slotVal) !== -1;
+
+          b.disabled = isBooked;
+          b.setAttribute('aria-disabled', String(isBooked));
+
+          if (isBooked) {
+            b.setAttribute('aria-checked', 'false');
+            b.setAttribute('tabindex', '-1');
+            if (subEl) subEl.textContent = 'محجوز';
+          } else {
+            if (subEl) subEl.textContent = 'مساءً';
+            if (!firstAvailable) firstAvailable = b;
+            if (slotVal === selectedSlot) currentStillAvailable = true;
+          }
+        });
+
+        if (currentStillAvailable) {
+          const currentBtn = slotButtons.find(function (b) {
+            return (b.getAttribute('data-slot') || '') === selectedSlot && !b.disabled;
+          });
+          if (currentBtn) chooseSlot(currentBtn);
+        } else if (firstAvailable) {
+          chooseSlot(firstAvailable);
+        } else {
+          selectedSlot = '';
+          showFeedback('عذراً، جميع الفترات المسائية (5:00 م – 9:00 م) محجوزة حالياً.', true);
+        }
+
+        syncPausedUI();
+        renderAdminBookedSlots();
+      }
+
+      function renderAdminBookedSlots() {
+        if (!adminBookedSlotsList) return;
+        const booked = loadBookedSlots();
+        if (booked.length === 0) {
+          adminBookedSlotsList.innerHTML =
+            '<span class="text-[11px] text-[var(--text-muted)]">لا توجد أوقات محجوزة حالياً.</span>';
+          return;
+        }
+        adminBookedSlotsList.innerHTML = booked.map(function (slot) {
+          return (
+            '<span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 text-[11px] font-bold text-rose-400">' +
+              '<span>' + escapeHtml(slot) + '</span>' +
+              '<button type="button" data-release-slot="' + escapeHtml(slot) + '" class="hover:text-white cursor-pointer" aria-label="إتاحة الفترة ' + escapeHtml(slot) + '">×</button>' +
+            '</span>'
+          );
+        }).join('');
+      }
+
+      slotButtons.forEach(function (btn, idx) {
+        btn.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+        btn.addEventListener('click', function () { chooseSlot(btn); });
+        btn.addEventListener('keydown', function (e) {
+          let step = 0;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') step = -1;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') step = 1;
+          if (step !== 0) {
+            e.preventDefault();
+            for (let i = 1; i <= slotButtons.length; i++) {
+              const next = (idx + step * i + slotButtons.length) % slotButtons.length;
+              if (!slotButtons[next].disabled) {
+                slotButtons[next].focus();
+                chooseSlot(slotButtons[next]);
+                break;
+              }
+            }
+          }
+        });
       });
 
-      document.getElementById('back-home-btn').addEventListener('click', () => showView('home-view'));
-      document.getElementById('ticket-home-btn').addEventListener('click', () => showView('home-view'));
-      dateInput.addEventListener('change', () => loadSlots(dateInput.value));
-
-      document.getElementById('booking-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        clearAlert();
-
-        const name = document.getElementById('patient-name').value.trim();
-        const phone = document.getElementById('patient-phone').value.trim();
-        const service = document.getElementById('booking-service').value;
-        const date = dateInput.value;
-        const notes = document.getElementById('booking-notes').value.trim();
-
-        if (!selectedTime) {
-          showAlert('يرجى اختيار وقت متاح للحجز.', 'error');
-          return;
-        }
-        if (phone.length < 10) {
-          showAlert('يرجى إدخال رقم هاتف صحيح.', 'error');
-          return;
-        }
-
-        const btn = document.getElementById('submit-booking-btn');
-        btn.disabled = true;
-        btn.textContent = 'جاري تأكيد الحجز...';
-
-        try {
-          const res = await fetch('/api/bookings', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, phone, date, time: selectedTime, service, notes })
-          });
-          const data = await res.json();
-
-          if (!res.ok) {
-            showAlert(data.error || 'تعذر إتمام الحجز.', 'error');
-            loadSlots(date);
+      // 6. Booking submission -> save to localStorage
+<!-- ... existing code ... -->
+          if (isBookingsPaused()) {
+            showFeedback('الحجوزات متوقفة مؤقتاً حالياً.', true);
             return;
           }
 
-          document.getElementById('ticket-id').textContent = `رقم الحجز: #${data.id}`;
-          document.getElementById('ticket-name').textContent = `الاسم: ${name}`;
-          document.getElementById('ticket-datetime').textContent = `الموعد: ${date} | ${selectedTime}`;
-          document.getElementById('ticket-service').textContent = `النوع: ${service}`;
+          const bookedNow = loadBookedSlots();
+          if (!selectedSlot || bookedNow.indexOf(selectedSlot) !== -1) {
+            syncBookedSlotsUI();
+            showFeedback('عذراً، هذه الفترة الزمنية محجوزة حالياً. يرجى اختيار فترة أخرى متاحة.', true);
+            return;
+          }
 
-          const msg = encodeURIComponent(
-            `مرحباً، أود تأكيد حجزي في عيادة Dr Zeina Nassir Alabbasi:\nرقم الحجز: #${data.id}\nالاسم: ${name}\nالهاتف: ${phone}\nالتاريخ: ${date}\nالوقت: ${selectedTime}\nالنوع: ${service}`
-          );
-          document.getElementById('ticket-whatsapp').href = `https://wa.me/${CLINIC_WHATSAPP}?text=${msg}`;
+          const name = (nameInput && nameInput.value ? nameInput.value : '').trim();
+<!-- ... existing code ... -->
+        if (adminUnlocked) {
+          if (adminPinForm) adminPinForm.classList.add('hidden');
+          if (adminDashboard) adminDashboard.classList.remove('hidden');
+          syncPausedUI();
+          renderAdminBookings();
+          renderAdminBookedSlots();
+        } else {
+<!-- ... existing code ... -->
+      if (adminBookingsList) {
+        adminBookingsList.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('button[data-action]') : null;
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          let list = loadBookings();
+          const targetBooking = list.find(function (b) { return b.id === id; });
 
-          document.getElementById('booking-form').reset();
-          dateInput.value = date;
-          selectedTime = '';
-          showView('ticket-view');
-        } catch {
-          showAlert('حدث خطأ في الاتصال بالسيرفر.', 'error');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'تأكيد الحجز';
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+          if (action === 'approve' && targetBooking) {
+            const booked = loadBookedSlots();
+            if (targetBooking.slot && booked.indexOf(targetBooking.slot) === -1) {
+              booked.push(targetBooking.slot);
+              saveBookedSlots(booked);
+            }
+            list = list.filter(function (b) { return b.id !== id; });
+            saveBookings(list);
+            syncBookedSlotsUI();
+            renderAdminBookings();
+            return;
+          }
 
-\
+          if (action === 'reject' || action === 'delete') {
+            list = list.filter(function (b) { return b.id !== id; });
+            saveBookings(list);
+            renderAdminBookings();
+          }
+        });
+      }
+
+      if (adminBookedSlotsList) {
+        adminBookedSlotsList.addEventListener('click', function (e) {
+          const btn = e.target && e.target.closest ? e.target.closest('button[data-release-slot]') : null;
+          if (!btn) return;
+          const slotToRelease = btn.getAttribute('data-release-slot');
+          const updated = loadBookedSlots().filter(function (s) { return s !== slotToRelease; });
+          saveBookedSlots(updated);
+          syncBookedSlotsUI();
+        });
+      }
+
+      if (openAdminBtn) openAdminBtn.addEventListener('click', openAdminModal);
+<!-- ... existing code ... -->
+      // 8. Bind core controls safely
+      function bindControls() {
+        try {
+          syncThemeUI(root.getAttribute('data-theme') || 'dark');
+          syncBookedSlotsUI();
+          syncPausedUI();
+          if (root.classList.contains('booking-open')) {
+<!-- ... existing code ... -->
